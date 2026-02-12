@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi mejor amiga 💖</title>
+    <style>
+        :root {
+            --color-principal: #ffafcc;
+            --color-acento: #fb6f92;
+            --fondo: #fff5f8;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--fondo);
+            display: flex; flex-direction: column; align-items: center;
+            overflow-x: hidden; color: #4a4a4a;
+        }
+
+        .container { text-align: center; padding: 50px 20px; max-width: 800px; }
+
+        .texto-principal {
+            background: white; padding: 25px; border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(251, 111, 146, 0.1);
+            margin-bottom: 30px; border: 1px solid #ffc8dd;
+        }
+
+        h1 { font-size: 3rem; color: var(--color-acento); text-shadow: 2px 2px white; }
+
+        /* Juego */
+        #game-container {
+            position: relative; width: 100%; height: 380px;
+            background: white; border: 3px dashed var(--color-principal);
+            border-radius: 25px; overflow: hidden; margin: 20px 0;
+        }
+
+        #corazon-juego {
+            position: absolute; font-size: 45px; cursor: pointer;
+            transition: all 0.1s ease-out; user-select: none;
+        }
+
+        #score { font-weight: bold; font-size: 2rem; color: var(--color-acento); }
+
+        #timer-bar {
+            width: 100%; height: 10px; background: #eee;
+            border-radius: 5px; margin-bottom: 10px; display: none;
+        }
+
+        #timer-progress {
+            width: 100%; height: 100%; background: var(--color-acento);
+            transition: width 0.75s linear;
+        }
+
+        /* Secreto */
+        .easter-egg-area {
+            position: fixed; bottom: 0; right: 0;
+            width: 20px; height: 20px; background: transparent;
+            cursor: pointer; z-index: 999;
+        }
+
+        #secret-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #fb6f92 0%, #ffafcc 100%);
+            z-index: 1000; justify-content: center; align-items: center;
+            flex-direction: column; text-align: center; padding: 20px;
+        }
+
+        #mensaje-final {
+            display: none; max-width: 600px; background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px); padding: 40px; border-radius: 30px;
+            color: white; text-align: left; border: 2px solid white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <p class="texto-principal">
+            Sara, gracias por ser mi refugio y mi alegría constante. 
+            Eres la mejor amiga que alguien podría desear.💖
+        </p>
+
+        <h1><strong>te quiero mucho mi niña💖💝🫶</strong></h1>
+
+        <div style="margin-top: 30px;">
+            <h3 id="instrucciones">Toca el corazón 10 veces para empezar...</h3>
+            <div id="timer-bar"><div id="timer-progress"></div></div>
+            <div id="game-container">
+                <div id="corazon-juego">💖</div>
+            </div>
+            <p id="score">Puntos: 0</p>
+        </div>
+    </div>
+
+    <div class="easter-egg-area" onclick="activarSecreto()"></div>
+
+    <div id="secret-modal">
+        <div id="contenido-inicial">
+            <h2 style="color: white;">Has encontrado mi rincón secreto...</h2>
+            <button style="padding: 15px 30px; border-radius: 50px; border: none; cursor: pointer; font-weight: bold;" onclick="revelarVerdad()">Toca aquí 🌸</button>
+        </div>
+        <div id="mensaje-final">
+            <div style="font-size: 1.3rem; line-height: 1.8;">
+                Sara, ya no puedo guardármelo más. Eres mi mejor amiga, pero mi corazón siente algo mucho más profundo. <br><br>
+                Me encantan tus detalles y cómo haces que todo sea mejor. 
+                <strong>Me gustas, y no sé si quisieras ser algo más que solo mejores amigos.</strong>🌹
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const corazon = document.getElementById('corazon-juego');
+        const container = document.getElementById('game-container');
+        const scoreDisplay = document.getElementById('score');
+        const instrucciones = document.getElementById('instrucciones');
+        const timerBar = document.getElementById('timer-bar');
+        const timerProgress = document.getElementById('timer
+
